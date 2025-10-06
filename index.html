@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee List Manager</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #28b5f1;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      width: 90%;
+      max-width: 500px;
+      margin-top: 40px;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 15px;
+    }
+
+    .input-group label {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .input-group input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #0056b3;
+    }
+
+    .employee-list {
+      margin-top: 20px;
+    }
+
+    .employee-item {
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px 15px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .employee-item span {
+      font-size: 15px;
+      color: #333;
+    }
+
+    .actions button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-size: 14px;
+      margin-left: 10px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    .edit-btn {
+      color: #28a745;
+    }
+
+    .edit-btn:hover {
+      background-color: #e8f5e9;
+    }
+
+    .delete-btn {
+      color: #dc3545;
+    }
+
+    .delete-btn:hover {
+      background-color: #fdecea;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Employee List Manager</h2>
+
+    <div class="input-group">
+      <label for="name">Employee Name</label>
+      <input type="text" id="name" placeholder="Enter name" />
+    </div>
+
+    <div class="input-group">
+      <label for="phone">Phone Number</label>
+      <input type="text" id="phone" placeholder="Enter phone number" />
+    </div>
+
+    <button class="btn" id="addBtn">Add Employee</button>
+
+    <div class="employee-list" id="employeeList"></div>
+  </div>
+
+  <script>
+    const nameInput = document.getElementById("name");
+    const phoneInput = document.getElementById("phone");
+    const addBtn = document.getElementById("addBtn");
+    const employeeList = document.getElementById("employeeList");
+
+    let employees = [];
+
+    addBtn.addEventListener("click", () => {
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+
+      if (!name || !phone) {
+        alert("Please fill both fields!");
+        return;
+      }
+
+      employees.push({ name, phone });
+      nameInput.value = "";
+      phoneInput.value = "";
+      renderEmployees();
+    });
+
+    function renderEmployees() {
+      employeeList.innerHTML = "";
+
+      employees.forEach((emp, index) => {
+        const div = document.createElement("div");
+        div.className = "employee-item";
+        div.innerHTML = `
+          <span>${emp.name} - ${emp.phone}</span>
+          <div class="actions">
+            <button class="edit-btn" onclick="editEmployee(${index})">✏️ Edit</button>
+            <button class="delete-btn" onclick="deleteEmployee(${index})">🗑 Delete</button>
+          </div>
+        `;
+        employeeList.appendChild(div);
+      });
+    }
+
+    window.editEmployee = (index) => {
+      const emp = employees[index];
+
+      const newName = prompt("Edit Employee Name:", emp.name);
+      if (newName === null || newName.trim() === "") return;
+
+      const newPhone = prompt("Edit Phone Number:", emp.phone);
+      if (newPhone === null || newPhone.trim() === "") return;
+
+      employees[index] = { name: newName.trim(), phone: newPhone.trim() };
+      renderEmployees();
+    };
+
+    window.deleteEmployee = (index) => {
+      if (confirm("Are you sure you want to delete this employee?")) {
+        employees.splice(index, 1);
+        renderEmployees();
+      }
+    };
+  </script>
+</body>
+</html>
